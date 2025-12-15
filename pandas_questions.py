@@ -54,7 +54,8 @@ def merge_referendum_and_areas(referendum, regions_and_departments):
     France, like Guadaloupe, Reunion, or Tahiti.
     """
     # Convert Department code to string and pad with zeros to match
-    referendum['Department code'] = referendum['Department code'].astype(str).str.zfill(2)
+    referendum['Department code'] = referendum['Department code'].astype(str)
+    referendum['Department code'] = referendum['Department code'].str.zfill(2)
     # Merge referendum with regions_and_departments
     result = referendum.merge(
         regions_and_departments,
